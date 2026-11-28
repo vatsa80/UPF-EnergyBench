@@ -1,0 +1,7 @@
+.venv/
+.idea/
+__pycache__/
+results/runs/
+data/
+testbed/free5gc-compose/
+*.png

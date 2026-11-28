@@ -1,0 +1,7 @@
+experiment: E0a
+label: host-idle
+mode: idle
+sample_hz: 1
+monitor_cores: [2, 3]
+repetitions: 3
+idle_s: 600
