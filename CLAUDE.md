@@ -53,7 +53,7 @@ See `results/README.md`.
 2. Bring up free5GC from `testbed/free5gc-compose` with the gtp5g UPF; register one UE; ping through `uesimtun0`.
 3. iperf3 server placement: UE traffic leaves the UPF on N6. Either run `iperf3 -s` in a small DN container on
    the N6 network (preferred; set `server_container`), or on the host pinned to the generator cores
-   (`taskset -c 6-7 iperf3 -s -p 5201 -D`) and use the compose network gateway IP. Set `server_ip` in configs.
+   (`taskset -c 6-11 iperf3 -s -p 5201 -D`) and use the compose network gateway IP. Set `server_ip` in configs.
    Install iperf3 inside the ueransim container if missing.
 4. Pin the UPF container to `monitor_cores` (compose `cpuset`) and keep generators on `generator_cores`.
 5. Calibrate: raise the rate until loss > 1% on gtp5g; set `max_rate_mbps` in all E0b/E1 configs to that value.

@@ -1,0 +1,13 @@
+# Paper A: eUPF (eBPF/XDP) config, replacing go-upf+gtp5g with the same free5GC SMF over PFCP.
+# Same N3/N6 interface (eth0 on privnet, 10.100.210.100) and same PFCP Node ID as the gtp5g UPF,
+# so smfcfg.yaml / gnbcfg.yaml / DN routing are identical for both datapaths.
+interface_name: [eth0]
+xdp_attach_mode: native          # overridden by UPF_XDP_ATTACH_MODE (default native) in docker-compose.eupf.yaml
+api_address: :8080
+pfcp_address: :8805
+pfcp_node_id: upf.free5gc.org    # matches SMF userplaneInformation nodeID
+n3_address: 10.100.210.100
+metrics_address: :9090
+feature_ueip: false              # SMF allocates UE IPs (10.60/10.61/10.62 pools)
+feature_ftup: false              # SMF allocates F-TEIDs
+logging_level: info

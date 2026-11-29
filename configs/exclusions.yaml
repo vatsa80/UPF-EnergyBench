@@ -1,0 +1,26 @@
+# Measurement steps excluded from results/summary/ and results/figures/ by `greenp1.analyze`.
+#
+# Rule (Paper A method section): a step is excluded ONLY when there is independent evidence that something outside
+# the experiment ran on the host during that step's measure window (e.g. a systemd job in `journalctl`). A high reading
+# alone is not enough: analyze lists steps far from the median of their repetitions as "outlier candidates", and each
+# one must be checked against the journal before it is added here.
+# Raw data in results/runs/ is never edited. Each excluded step is listed in results/summary/excluded_steps.csv
+# and in the analyze block of results/summary/notes.md.
+#
+# Fields: run (results/runs folder name), rep, load_pct (list), reason (cited in the paper), evidence.
+exclusions:
+  - run: 20261128-233018_E1_gtp5g
+    rep: 1
+    load_pct: [40]
+    reason: unattended apt job (apt-daily.service + packagekit) during the measure window
+    evidence: "journalctl: apt-daily.service started 2026-11-28 23:38:56; step measure window 23:38:52-23:40:52 (iperf3 timestamps)"
+  - run: 20261129-060929_E1_gtp5g
+    rep: 1
+    load_pct: [90, 100]
+    reason: unattended-upgrade (apt-daily-upgrade.service) installed packages during the measure windows
+    evidence: "journalctl: apt-daily-upgrade.service 2026-11-29 06:32:16-06:35:31, 3 min 50 s CPU, 2.5 GB RAM; /var/log/apt/history.log upgrades 06:32:42-06:33:27; measure windows 06:31:29-06:33:29 (90%) and 06:34:10-06:36:10 (100%), iperf3 timestamps"
+  - run: 20261129-060929_E1_gtp5g
+    rep: 3
+    load_pct: [30]
+    reason: snapd auto-refresh (Firefox snap downloaded, mounted and post-refresh hooks run) during the measure window
+    evidence: "journalctl -u snapd: refresh 2026-11-29 07:08:58-07:09:37 (snap-firefox-9269 mounted 07:09:33); measure window 07:09:03-07:11:03 (iperf3 timestamps); 18 of 120 samples >8 W, max 14.15 W vs median 7.04 W"

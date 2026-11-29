@@ -1,7 +1,6 @@
 .venv/
 .idea/
 __pycache__/
-results/runs/
 data/
-testbed/free5gc-compose/
-*.png
+# TLS keys/certs: not versioned (copy from ~/free5gc-compose/cert)
+testbed/free5gc-compose/cert/

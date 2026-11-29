@@ -103,7 +103,8 @@ class Sweep:
     def _client_cmd(self, f: dict, rate_mbps: float) -> list[str]:
         c = self.cfg
         base = ["iperf3", "-u", "-b", f"{rate_mbps:.3f}M", "-l", str(c.get("udp_len", 1400)),
-                "-t", str(c["measure_s"]), "-O", str(c["warmup_s"]), "-p", str(f["server_port"]), "-J"]
+                "-t", str(c["measure_s"]), "-O", str(c["warmup_s"]), "-p", str(f["server_port"]), "-J",
+                "--connect-timeout", "5000"]
         if c["mode"] == "loopback":
             return ["taskset", "-c", c["generator_cores"], *base, "-c", "127.0.0.1"]
         return ["docker", "exec", f["container"], *base, "-c", f["server_ip"], "-B", f["_bind_ip"]]

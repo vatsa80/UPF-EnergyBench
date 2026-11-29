@@ -1,0 +1,6 @@
+test,item,result
+T1 idle power,eupf,"P_idle=-0.09 W, idle ratio=-0.02"
+T2 linearity,eupf,"R2 lin=0.954, quad=0.977 -> curved (quadratic clearly better)"
+T1 idle power,gtp5g,"P_idle=-0.10 W, idle ratio=-0.02"
+T2 linearity,gtp5g,"R2 lin=0.955, quad=0.975 -> curved (quadratic clearly better)"
+T4 sharing gain,E3,n/a

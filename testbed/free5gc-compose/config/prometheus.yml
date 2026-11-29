@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: "free5gc_nfs"
+    static_configs:
+      - targets:
+          - "amf.free5gc.org:9091"
+          - "smf.free5gc.org:9091"
+          - "nrf.free5gc.org:9091"
+          - "pcf.free5gc.org:9091"
+          - "ausf.free5gc.org:9091"
+          - "udm.free5gc.org:9091"
+          - "udr.free5gc.org:9091"
+          - "nssf.free5gc.org:9091"

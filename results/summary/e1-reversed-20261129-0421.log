@@ -1,0 +1,100 @@
+[2026-11-29 04:21:13] === E1 reversed-order chain start ===
+[2026-11-29 04:21:14] preflight PASSED
+[2026-11-29 04:21:14] 5GC stack down
+[2026-11-29 04:23:14] bring up 5GC core with eUPF (native XDP)
+prog/xdp id 685
+attached no-op XDP to veth5ffa6bb (peer of p1-eupf eth0)
+[2026-11-29 04:23:41] eUPF xdp_attach_mode=native
+[2026-11-29 04:23:58] eupf-native UE check try 1: ip=10.60.0.1 ping=10/10 udp100M_loss=0%
+[2026-11-29 04:25:59] preflight PASSED
+[2026-11-29 04:25:59] RUN configs/e1_eupf_idle.yaml
+[idle] rep 1: sampling 600s ...
+Done -> results/runs/20261129-042559_E1_eupf
+[2026-11-29 04:36:01] preflight PASSED
+[2026-11-29 04:36:01] RUN configs/e1_eupf.yaml
+[eupf] rep 1 load 10% -> 50.0 Mbit/s
+[eupf] rep 1 load 20% -> 100.0 Mbit/s
+[eupf] rep 1 load 30% -> 150.0 Mbit/s
+[eupf] rep 1 load 40% -> 200.0 Mbit/s
+[eupf] rep 1 load 50% -> 250.0 Mbit/s
+[eupf] rep 1 load 60% -> 300.0 Mbit/s
+[eupf] rep 1 load 70% -> 350.0 Mbit/s
+[eupf] rep 1 load 80% -> 400.0 Mbit/s
+[eupf] rep 1 load 90% -> 450.0 Mbit/s
+[eupf] rep 1 load 100% -> 500.0 Mbit/s
+[eupf] rep 2 load 10% -> 50.0 Mbit/s
+[eupf] rep 2 load 20% -> 100.0 Mbit/s
+[eupf] rep 2 load 30% -> 150.0 Mbit/s
+[eupf] rep 2 load 40% -> 200.0 Mbit/s
+[eupf] rep 2 load 50% -> 250.0 Mbit/s
+[eupf] rep 2 load 60% -> 300.0 Mbit/s
+[eupf] rep 2 load 70% -> 350.0 Mbit/s
+[eupf] rep 2 load 80% -> 400.0 Mbit/s
+[eupf] rep 2 load 90% -> 450.0 Mbit/s
+[eupf] rep 2 load 100% -> 500.0 Mbit/s
+[eupf] rep 3 load 10% -> 50.0 Mbit/s
+[eupf] rep 3 load 20% -> 100.0 Mbit/s
+[eupf] rep 3 load 30% -> 150.0 Mbit/s
+[eupf] rep 3 load 40% -> 200.0 Mbit/s
+[eupf] rep 3 load 50% -> 250.0 Mbit/s
+[eupf] rep 3 load 60% -> 300.0 Mbit/s
+[eupf] rep 3 load 70% -> 350.0 Mbit/s
+[eupf] rep 3 load 80% -> 400.0 Mbit/s
+[eupf] rep 3 load 90% -> 450.0 Mbit/s
+[eupf] rep 3 load 100% -> 500.0 Mbit/s
+Done -> results/runs/20261129-043601_E1_eupf
+{"aborted":0,"drop":0,"pass":1755,"tx":112792791,"redirect":0}
+[2026-11-29 05:56:32] switch UPF to gtp5g
+[2026-11-29 05:57:26] gtp5g UE check try 1: ip=10.60.0.1 ping=10/10 udp100M_loss=0%
+[2026-11-29 05:57:26] gtp5g: datapath p1-upf, cpuset 2,3
+[2026-11-29 05:59:27] preflight PASSED
+[2026-11-29 05:59:27] RUN configs/e1_gtp5g_idle.yaml
+[idle] rep 1: sampling 600s ...
+Done -> results/runs/20261129-055927_E1_gtp5g
+[2026-11-29 06:09:29] preflight PASSED
+[2026-11-29 06:09:29] RUN configs/e1_gtp5g.yaml
+[gtp5g] rep 1 load 10% -> 50.0 Mbit/s
+[gtp5g] rep 1 load 20% -> 100.0 Mbit/s
+[gtp5g] rep 1 load 30% -> 150.0 Mbit/s
+[gtp5g] rep 1 load 40% -> 200.0 Mbit/s
+[gtp5g] rep 1 load 50% -> 250.0 Mbit/s
+[gtp5g] rep 1 load 60% -> 300.0 Mbit/s
+[gtp5g] rep 1 load 70% -> 350.0 Mbit/s
+[gtp5g] rep 1 load 80% -> 400.0 Mbit/s
+[gtp5g] rep 1 load 90% -> 450.0 Mbit/s
+[gtp5g] rep 1 load 100% -> 500.0 Mbit/s
+[gtp5g] rep 2 load 10% -> 50.0 Mbit/s
+[gtp5g] rep 2 load 20% -> 100.0 Mbit/s
+[gtp5g] rep 2 load 30% -> 150.0 Mbit/s
+[gtp5g] rep 2 load 40% -> 200.0 Mbit/s
+[gtp5g] rep 2 load 50% -> 250.0 Mbit/s
+[gtp5g] rep 2 load 60% -> 300.0 Mbit/s
+[gtp5g] rep 2 load 70% -> 350.0 Mbit/s
+[gtp5g] rep 2 load 80% -> 400.0 Mbit/s
+[gtp5g] rep 2 load 90% -> 450.0 Mbit/s
+[gtp5g] rep 2 load 100% -> 500.0 Mbit/s
+[gtp5g] rep 3 load 10% -> 50.0 Mbit/s
+[gtp5g] rep 3 load 20% -> 100.0 Mbit/s
+[gtp5g] rep 3 load 30% -> 150.0 Mbit/s
+[gtp5g] rep 3 load 40% -> 200.0 Mbit/s
+[gtp5g] rep 3 load 50% -> 250.0 Mbit/s
+[gtp5g] rep 3 load 60% -> 300.0 Mbit/s
+[gtp5g] rep 3 load 70% -> 350.0 Mbit/s
+[gtp5g] rep 3 load 80% -> 400.0 Mbit/s
+[gtp5g] rep 3 load 90% -> 450.0 Mbit/s
+[gtp5g] rep 3 load 100% -> 500.0 Mbit/s
+Done -> results/runs/20261129-060929_E1_gtp5g
+[2026-11-29 07:30:01] analyze
+# Analysis notes
+
+- Throttled steps flagged: 0
+- Host idle (E0a): 2.52 W
+- Generator baseline (E0b) steps: 10
+- E2 not run yet (needs exactly two labels, e.g. 1upf and 2upf)
+- E3 not run yet (needs labels 'dedicated' and 'shared')
+Wrote results/summary/ and results/figures/
+[2026-11-29 07:30:16] === E1 reversed-order chain done ===
+  configs/e1_eupf_idle.yaml: OK
+  configs/e1_eupf.yaml: OK
+  configs/e1_gtp5g_idle.yaml: OK
+  configs/e1_gtp5g.yaml: OK

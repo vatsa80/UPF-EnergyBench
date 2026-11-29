@@ -2,14 +2,14 @@ experiment: E0b
 label: generator-only
 mode: loopback
 sample_hz: 1
-monitor_cores: [6, 7]
+monitor_cores: [6, 7, 8, 9, 10, 11]
 repetitions: 3
 warmup_s: 30
 measure_s: 120
 cooldown_s: 10
-max_rate_mbps: 500        # keep identical to E1 configs
+max_rate_mbps: 500        # CAL 2026-11-28 final (DN tx-csum off, generator 6-11): max <1% loss via gtp5g
 load_steps_pct: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
-udp_len: 1400
-generator_cores: "6-7"
+udp_len: 1372             # UE tun MTU 1400 - 28 (IP+UDP): no fragmentation
+generator_cores: "6-11"
 flows:
   - {name: lo1, server_port: 5301, share: 1.0}

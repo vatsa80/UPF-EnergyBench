@@ -1,0 +1,5 @@
+experiment,label,rep,load_pct,target_mbps,achieved_mbps,loss_pct,mean_power_w,energy_j,measure_s,delivered_mbit,max_temp_c,min_freq_mhz,throttled,run,exclusion_reason
+E1,gtp5g,1,40,200.0,200.0,0.0,7.7402,928.83,120,24000.0,51.0,399.916,False,20261128-233018_E1_gtp5g,unattended apt job (apt-daily.service + packagekit) during the measure window
+E1,gtp5g,1,90,450.0,449.497,0.112,11.105,1332.606,120,53939.6,56.0,399.744,False,20261129-060929_E1_gtp5g,unattended-upgrade (apt-daily-upgrade.service) installed packages during the measure windows
+E1,gtp5g,1,100,500.0,493.303,1.339,11.9988,1439.852,120,59196.3,58.0,394.788,False,20261129-060929_E1_gtp5g,unattended-upgrade (apt-daily-upgrade.service) installed packages during the measure windows
+E1,gtp5g,3,30,150.0,150.0,0.0,7.5468,905.621,120,18000.0,51.0,395.342,False,20261129-060929_E1_gtp5g,"snapd auto-refresh (Firefox snap downloaded, mounted and post-refresh hooks run) during the measure window"

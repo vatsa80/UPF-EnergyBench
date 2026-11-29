@@ -1,0 +1,20 @@
+# Paper A: swap the UPF datapath to eUPF (eBPF/XDP). Used via `UPF=eupf bash scripts/dc.sh ...`.
+# Overrides only the free5gc-upf service: same service name, network alias upf.free5gc.org, static IP
+# 10.100.210.100 and cpuset 2,3 are inherited from docker-compose.yaml. upfcfg/upf-iptables mounts are inherited
+# but unused (eUPF does no NAT; UE<->DN traffic is routed in both setups).
+services:
+  free5gc-upf:
+    container_name: p1-eupf
+    image: eupf:local                 # built from ~/eupf (v0.7.1-7-g241af93)
+    entrypoint: ["sh", "/app/bin/entrypoint.sh"]
+    command: ["--config", "/app/conf/config.yml"]
+    privileged: true                  # BPF load + XDP attach
+    environment:
+      - GIN_MODE=release
+      - UPF_XDP_ATTACH_MODE=${XDP_MODE:-native}   # native needs scripts/eupf_veth_xdp.sh after every (re)create
+    volumes:
+      - ./config/eupfcfg.yaml:/app/conf/config.yml
+    ulimits:
+      memlock: -1
+    sysctls:
+      - net.ipv4.ip_forward=1

@@ -1,0 +1,29 @@
+experiment: E1            # E0a | E0b | E1 | E2 | E3
+label: eupf              # datapath / variant name; appears in result folder + tables
+mode: tunnel              # idle | loopback | tunnel
+
+rapl_domain: /sys/class/powercap/intel-rapl:0
+sample_hz: 1
+monitor_cores: [2, 3, 6, 7, 8, 9, 10, 11]  # UPF cpuset 2-3 + generator 6-11 (datapath softirq runs there)
+throttle_temp_c: 95       # step flagged if package temp reaches this
+freq_floor_mhz: 0         # set to ~0.9 x base clock after preflight to flag frequency drops
+
+repetitions: 3
+warmup_s: 30
+measure_s: 120
+cooldown_s: 10
+idle_s: 600               # only for mode: idle
+
+max_rate_mbps: 500        # CAL 2026-11-28 final (DN tx-csum off, generator 6-11): max <1% loss via gtp5g
+load_steps_pct: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+udp_len: 1372             # UE tun MTU 1400 - 28 (IP+UDP): no fragmentation
+generator_cores: "6-11"    # loopback mode + host-side iperf3 server pinned here
+
+flows:                    # one entry per UE / slice; 'share' splits the total rate
+  - name: ue1
+    container: p1-ueransim  # container running the UE (UERANSIM)
+    bind_iface: uesimtun0 # UE tunnel interface inside that container
+    server_ip: 10.100.210.200  # p1-dn on the N6 side (routed, not NATed)
+    server_port: 5201
+    server_container: p1-dn  # sweep starts "iperf3 -s -p <port>" here
+    share: 1.0

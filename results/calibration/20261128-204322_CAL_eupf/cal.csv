@@ -1,0 +1,4 @@
+rate_mbps,rep,achieved_mbps,loss_pct,pkg_temp_c,busy_c2,busy_c3,busy_c6,busy_c7,busy_c8,busy_c9,busy_c10,busy_c11,softirq_c2,softirq_c3,softirq_c6,softirq_c7,softirq_c8,softirq_c9,softirq_c10,softirq_c11
+200.0,1,0.0,nan,48.0,1.9,0.1,4.5,1.0,2.8,0.2,2.8,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+200.0,2,0.0,nan,48.0,1.9,0.4,4.4,1.0,3.2,0.2,2.9,0.4,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+400.0,1,0.0,nan,49.0,2.9,0.3,5.5,0.9,3.9,0.4,3.5,0.6,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

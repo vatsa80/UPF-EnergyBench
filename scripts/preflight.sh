@@ -38,6 +38,22 @@ echo "== Background load =="
 load=$(awk '{print $1}' /proc/loadavg)
 awk "BEGIN{exit !($load < 1.0)}" && ok "loadavg $load" || warn "loadavg $load - close browser/IDE indexing"
 
+# Background jobs on systemd timers spoiled 3 E1 steps on 2026-11-28/29 (apt-daily at 23:38, unattended-upgrade at 06:32).
+# Stop these timers for the measurement session (--fix does it; they come back at reboot, or `sudo systemctl start ...`).
+TIMERS="apt-daily.timer apt-daily-upgrade.timer fwupd-refresh.timer man-db.timer update-notifier-download.timer"
+[ "$FIX" = "--fix" ] && sudo systemctl stop $TIMERS 2>/dev/null
+active=$(for t in $TIMERS; do systemctl is-active --quiet "$t" 2>/dev/null && printf '%s ' "$t"; done)
+[ -z "$active" ] && ok "update/maintenance timers stopped" || bad "timers active: $active(use --fix, or: sudo systemctl stop $active)"
+# snapd auto-refreshes snaps every ~6 h (one hit the gtp5g 30% step at 07:09 on 2026-11-29). --fix holds refreshes for 12 h.
+[ "$FIX" = "--fix" ] && command -v snap >/dev/null && sudo snap refresh --hold=12h >/dev/null
+if command -v snap >/dev/null; then
+  snap refresh --time 2>/dev/null | grep -q '^hold:' && ok "snap auto-refresh held ($(snap refresh --time 2>/dev/null | grep '^hold:' | cut -d' ' -f2-))" \
+    || bad "snap auto-refresh not held (use --fix, or: sudo snap refresh --hold=12h)"
+fi
+# (unattended-upgrade-shutdown --wait-for-signal is an always-on idle helper, not an upgrade: ignored)
+busy=$( { pgrep -l -x 'apt|apt-get|dpkg|packagekitd|fwupdmgr|mandb'; pgrep -fa '/usr/bin/unattended-upgrade( |$)' | awk '{print $1, "unattended-upgrade"}'; } | awk '{print $2}' | sort -u | tr '\n' ' ')
+[ -z "$busy" ] && ok "no package-manager jobs running" || bad "package-manager jobs running: $busy"
+
 echo "== Tools =="
 for t in docker iperf3 uv; do command -v $t >/dev/null && ok "$t" || bad "$t missing"; done
 command -v turbostat >/dev/null && ok "turbostat" || warn "turbostat missing (optional)"

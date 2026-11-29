@@ -17,7 +17,9 @@ Each sweep run writes a new folder:
         e2_breakeven.csv           1 vs 2 UPF power per load step + break-even load (or "none")
         e3_sharing.csv             dedicated vs shared energy per traffic mix + sharing gain %
         table3_tests.csv           T1 / T2 / T4 results
-        notes.md                   throttled steps, discarded runs, anything unusual
+        excluded_steps.csv         steps left out of all tables/figures (listed in configs/exclusions.yaml, with reason)
+        notes.md                   hand-written config/change log; analyze rewrites ONLY its marker block at the end
+                                   (throttled steps, excluded steps, outlier candidates)
     results/figures/
         fig2_power_vs_load.png     fig3_epb_vs_load.png     fig4_breakeven.png     fig5_sharing.png
 
