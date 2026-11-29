@@ -1,0 +1,189 @@
+[2026-11-29 19:41:01] === E3 chain start (A-B-B-A: shared dedicated dedicated shared) ===
+[2026-11-29 19:41:02] preflight PASSED
+[2026-11-29 19:41:02] 5GC stack down
+[2026-11-29 19:42:29] ---- segment 1: shared ----
+[2026-11-29 19:42:50] topology shared: containers p1-upf  dn routes: 10.60.0.0/14 10.100.210.100;
+[2026-11-29 19:43:32] shared UE check try 1: A=10.60.0.1 ping 10/10 loss 0% rx MB U1/U2/U3 66/0/0 (p1-upf) ok | B=10.61.0.1 ping 10/10 loss 0% rx MB U1/U2/U3 66/0/0 (p1-upf) ok | C=10.62.0.1 ping 10/10 loss 0% rx MB U1/U2/U3 66/0/0 (p1-upf) ok | -> PASS
+[2026-11-29 19:45:34] preflight PASSED
+[2026-11-29 19:45:34] RUN configs/e3_shared_idle.yaml
+[idle] rep 1: sampling 600s ...
+Done -> results/runs/20261129-194534_E3_shared
+[2026-11-29 19:55:36] preflight PASSED
+[2026-11-29 19:55:36] RUN configs/e3_shared.yaml
+[shared] rep 1 load 10% -> 45.0 Mbit/s
+[shared] rep 1 load 20% -> 90.0 Mbit/s
+[shared] rep 1 load 30% -> 135.0 Mbit/s
+[shared] rep 1 load 40% -> 180.0 Mbit/s
+[shared] rep 1 load 50% -> 225.0 Mbit/s
+[shared] rep 1 load 60% -> 270.0 Mbit/s
+[shared] rep 1 load 70% -> 315.0 Mbit/s
+[shared] rep 1 load 80% -> 360.0 Mbit/s
+[shared] rep 1 load 90% -> 405.0 Mbit/s
+[shared] rep 1 load 100% -> 450.0 Mbit/s
+[shared] rep 2 load 10% -> 45.0 Mbit/s
+[shared] rep 2 load 20% -> 90.0 Mbit/s
+[shared] rep 2 load 30% -> 135.0 Mbit/s
+[shared] rep 2 load 40% -> 180.0 Mbit/s
+[shared] rep 2 load 50% -> 225.0 Mbit/s
+[shared] rep 2 load 60% -> 270.0 Mbit/s
+[shared] rep 2 load 70% -> 315.0 Mbit/s
+[shared] rep 2 load 80% -> 360.0 Mbit/s
+[shared] rep 2 load 90% -> 405.0 Mbit/s
+[shared] rep 2 load 100% -> 450.0 Mbit/s
+[shared] rep 3 load 10% -> 45.0 Mbit/s
+[shared] rep 3 load 20% -> 90.0 Mbit/s
+[shared] rep 3 load 30% -> 135.0 Mbit/s
+[shared] rep 3 load 40% -> 180.0 Mbit/s
+[shared] rep 3 load 50% -> 225.0 Mbit/s
+[shared] rep 3 load 60% -> 270.0 Mbit/s
+[shared] rep 3 load 70% -> 315.0 Mbit/s
+[shared] rep 3 load 80% -> 360.0 Mbit/s
+[shared] rep 3 load 90% -> 405.0 Mbit/s
+[shared] rep 3 load 100% -> 450.0 Mbit/s
+Done -> results/runs/20261129-195536_E3_shared
+[2026-11-29 21:16:08] ---- segment 2: dedicated ----
+[2026-11-29 21:16:39] topology dedicated: containers p1-upf p1-upf2 p1-upf3  dn routes: 10.60.0.0/16 10.100.210.100;10.61.0.0/16 10.100.210.101;10.62.0.0/16 10.100.210.102;
+[2026-11-29 21:18:12] dedicated UE check try 1: A=10.60.0.1 ping 10/10 loss 0% rx MB U1/U2/U3 66/0/0 (p1-upf) ok | B=10.61.0.1 ping 10/10 loss 0% rx MB U1/U2/U3 0/66/0 (p1-upf2) ok | C=10.62.0.1 ping 10/10 loss 0% rx MB U1/U2/U3 0/0/66 (p1-upf3) ok | -> PASS
+[2026-11-29 21:20:13] preflight PASSED
+[2026-11-29 21:20:13] RUN configs/e3_dedicated_idle.yaml
+[idle] rep 1: sampling 600s ...
+Done -> results/runs/20261129-212014_E3_dedicated
+[2026-11-29 21:30:16] preflight PASSED
+[2026-11-29 21:30:16] RUN configs/e3_dedicated.yaml
+[dedicated] rep 1 load 10% -> 45.0 Mbit/s
+[dedicated] rep 1 load 20% -> 90.0 Mbit/s
+[dedicated] rep 1 load 30% -> 135.0 Mbit/s
+[dedicated] rep 1 load 40% -> 180.0 Mbit/s
+[dedicated] rep 1 load 50% -> 225.0 Mbit/s
+[dedicated] rep 1 load 60% -> 270.0 Mbit/s
+[dedicated] rep 1 load 70% -> 315.0 Mbit/s
+[dedicated] rep 1 load 80% -> 360.0 Mbit/s
+[dedicated] rep 1 load 90% -> 405.0 Mbit/s
+[dedicated] rep 1 load 100% -> 450.0 Mbit/s
+[dedicated] rep 2 load 10% -> 45.0 Mbit/s
+[dedicated] rep 2 load 20% -> 90.0 Mbit/s
+[dedicated] rep 2 load 30% -> 135.0 Mbit/s
+[dedicated] rep 2 load 40% -> 180.0 Mbit/s
+[dedicated] rep 2 load 50% -> 225.0 Mbit/s
+[dedicated] rep 2 load 60% -> 270.0 Mbit/s
+[dedicated] rep 2 load 70% -> 315.0 Mbit/s
+[dedicated] rep 2 load 80% -> 360.0 Mbit/s
+[dedicated] rep 2 load 90% -> 405.0 Mbit/s
+[dedicated] rep 2 load 100% -> 450.0 Mbit/s
+[dedicated] rep 3 load 10% -> 45.0 Mbit/s
+[dedicated] rep 3 load 20% -> 90.0 Mbit/s
+[dedicated] rep 3 load 30% -> 135.0 Mbit/s
+[dedicated] rep 3 load 40% -> 180.0 Mbit/s
+[dedicated] rep 3 load 50% -> 225.0 Mbit/s
+[dedicated] rep 3 load 60% -> 270.0 Mbit/s
+[dedicated] rep 3 load 70% -> 315.0 Mbit/s
+[dedicated] rep 3 load 80% -> 360.0 Mbit/s
+[dedicated] rep 3 load 90% -> 405.0 Mbit/s
+[dedicated] rep 3 load 100% -> 450.0 Mbit/s
+Done -> results/runs/20261129-213016_E3_dedicated
+[2026-11-29 22:50:48] ---- segment 3: dedicated ----
+[2026-11-29 22:51:08] topology dedicated: containers p1-upf p1-upf2 p1-upf3  dn routes: 10.60.0.0/16 10.100.210.100;10.61.0.0/16 10.100.210.101;10.62.0.0/16 10.100.210.102;
+[2026-11-29 22:51:51] dedicated UE check try 1: A=10.60.0.2 ping 10/10 loss 0% rx MB U1/U2/U3 66/0/0 (p1-upf) ok | B=10.61.0.2 ping 10/10 loss 0% rx MB U1/U2/U3 0/66/0 (p1-upf2) ok | C=10.62.0.2 ping 10/10 loss 0% rx MB U1/U2/U3 0/0/66 (p1-upf3) ok | -> PASS
+[2026-11-29 22:53:53] preflight PASSED
+[2026-11-29 22:53:53] RUN configs/e3_dedicated_idle.yaml
+[idle] rep 1: sampling 600s ...
+Done -> results/runs/20261129-225353_E3_dedicated
+[2026-11-29 23:03:55] preflight PASSED
+[2026-11-29 23:03:55] RUN configs/e3_dedicated.yaml
+[dedicated] rep 1 load 10% -> 45.0 Mbit/s
+[dedicated] rep 1 load 20% -> 90.0 Mbit/s
+[dedicated] rep 1 load 30% -> 135.0 Mbit/s
+[dedicated] rep 1 load 40% -> 180.0 Mbit/s
+[dedicated] rep 1 load 50% -> 225.0 Mbit/s
+[dedicated] rep 1 load 60% -> 270.0 Mbit/s
+[dedicated] rep 1 load 70% -> 315.0 Mbit/s
+[dedicated] rep 1 load 80% -> 360.0 Mbit/s
+[dedicated] rep 1 load 90% -> 405.0 Mbit/s
+[dedicated] rep 1 load 100% -> 450.0 Mbit/s
+[dedicated] rep 2 load 10% -> 45.0 Mbit/s
+[dedicated] rep 2 load 20% -> 90.0 Mbit/s
+[dedicated] rep 2 load 30% -> 135.0 Mbit/s
+[dedicated] rep 2 load 40% -> 180.0 Mbit/s
+[dedicated] rep 2 load 50% -> 225.0 Mbit/s
+[dedicated] rep 2 load 60% -> 270.0 Mbit/s
+[dedicated] rep 2 load 70% -> 315.0 Mbit/s
+[dedicated] rep 2 load 80% -> 360.0 Mbit/s
+[dedicated] rep 2 load 90% -> 405.0 Mbit/s
+[dedicated] rep 2 load 100% -> 450.0 Mbit/s
+[dedicated] rep 3 load 10% -> 45.0 Mbit/s
+[dedicated] rep 3 load 20% -> 90.0 Mbit/s
+[dedicated] rep 3 load 30% -> 135.0 Mbit/s
+[dedicated] rep 3 load 40% -> 180.0 Mbit/s
+[dedicated] rep 3 load 50% -> 225.0 Mbit/s
+[dedicated] rep 3 load 60% -> 270.0 Mbit/s
+[dedicated] rep 3 load 70% -> 315.0 Mbit/s
+[dedicated] rep 3 load 80% -> 360.0 Mbit/s
+[dedicated] rep 3 load 90% -> 405.0 Mbit/s
+[dedicated] rep 3 load 100% -> 450.0 Mbit/s
+Done -> results/runs/20261129-230355_E3_dedicated
+[2026-11-30 00:24:27] ---- segment 4: shared ----
+[2026-11-30 00:24:58] topology shared: containers p1-upf  dn routes: 10.60.0.0/14 10.100.210.100;
+[2026-11-30 00:26:30] shared UE check try 1: A=10.60.0.1 ping 10/10 loss 0% rx MB U1/U2/U3 66/0/0 (p1-upf) ok | B=10.61.0.1 ping 10/10 loss 0% rx MB U1/U2/U3 66/0/0 (p1-upf) ok | C=10.62.0.1 ping 10/10 loss 0% rx MB U1/U2/U3 66/0/0 (p1-upf) ok | -> PASS
+[2026-11-30 00:28:31] preflight PASSED
+[2026-11-30 00:28:31] RUN configs/e3_shared_idle.yaml
+[idle] rep 1: sampling 600s ...
+Done -> results/runs/20261130-002832_E3_shared
+[2026-11-30 00:38:34] preflight PASSED
+[2026-11-30 00:38:34] RUN configs/e3_shared.yaml
+[shared] rep 1 load 10% -> 45.0 Mbit/s
+[shared] rep 1 load 20% -> 90.0 Mbit/s
+[shared] rep 1 load 30% -> 135.0 Mbit/s
+[shared] rep 1 load 40% -> 180.0 Mbit/s
+[shared] rep 1 load 50% -> 225.0 Mbit/s
+[shared] rep 1 load 60% -> 270.0 Mbit/s
+[shared] rep 1 load 70% -> 315.0 Mbit/s
+[shared] rep 1 load 80% -> 360.0 Mbit/s
+[shared] rep 1 load 90% -> 405.0 Mbit/s
+[shared] rep 1 load 100% -> 450.0 Mbit/s
+[shared] rep 2 load 10% -> 45.0 Mbit/s
+[shared] rep 2 load 20% -> 90.0 Mbit/s
+[shared] rep 2 load 30% -> 135.0 Mbit/s
+[shared] rep 2 load 40% -> 180.0 Mbit/s
+[shared] rep 2 load 50% -> 225.0 Mbit/s
+[shared] rep 2 load 60% -> 270.0 Mbit/s
+[shared] rep 2 load 70% -> 315.0 Mbit/s
+[shared] rep 2 load 80% -> 360.0 Mbit/s
+[shared] rep 2 load 90% -> 405.0 Mbit/s
+[shared] rep 2 load 100% -> 450.0 Mbit/s
+[shared] rep 3 load 10% -> 45.0 Mbit/s
+[shared] rep 3 load 20% -> 90.0 Mbit/s
+[shared] rep 3 load 30% -> 135.0 Mbit/s
+[shared] rep 3 load 40% -> 180.0 Mbit/s
+[shared] rep 3 load 50% -> 225.0 Mbit/s
+[shared] rep 3 load 60% -> 270.0 Mbit/s
+[shared] rep 3 load 70% -> 315.0 Mbit/s
+[shared] rep 3 load 80% -> 360.0 Mbit/s
+[shared] rep 3 load 90% -> 405.0 Mbit/s
+[shared] rep 3 load 100% -> 450.0 Mbit/s
+Done -> results/runs/20261130-003834_E3_shared
+[2026-11-30 01:59:06] analyze
+## Analysis notes (auto)
+
+- Excluded steps (configs/exclusions.yaml): 4
+  - 20261128-233018_E1_gtp5g rep 1 load 40%: 7.740 W — unattended apt job (apt-daily.service + packagekit) during the measure window
+  - 20261129-060929_E1_gtp5g rep 1 load 90%: 11.105 W — unattended-upgrade (apt-daily-upgrade.service) installed packages during the measure windows
+  - 20261129-060929_E1_gtp5g rep 1 load 100%: 11.999 W — unattended-upgrade (apt-daily-upgrade.service) installed packages during the measure windows
+  - 20261129-060929_E1_gtp5g rep 3 load 30%: 7.547 W — snapd auto-refresh (Firefox snap downloaded, mounted and post-refresh hooks run) during the measure window
+- Outlier candidates (>5% from group median, NOT excluded; check journalctl): 2
+  - 20261129-162554_E2_2upf rep 3 load 10%: 4.956 W (median 5.232 W)
+  - 20261129-180002_E2_1upf rep 2 load 30%: 6.545 W (median 6.901 W)
+- Throttled steps flagged: 0
+- Host idle (E0a): 2.52 W
+- Generator baseline (E0b) steps: 10
+- E2 break-even (2upf significantly cheaper than 1upf from this load up, Welch 95% CI): none
+- E2 loads where 2upf costs significantly MORE than 1upf: [100]; diff range -0.022 to +0.188 W
+Wrote results/summary/ and results/figures/
+[2026-11-30 01:59:21] === E3 chain done ===
+  configs/e3_shared_idle.yaml: OK
+  configs/e3_shared.yaml: OK
+  configs/e3_dedicated_idle.yaml: OK
+  configs/e3_dedicated.yaml: OK
+  configs/e3_dedicated_idle.yaml: OK
+  configs/e3_dedicated.yaml: OK
+  configs/e3_shared_idle.yaml: OK
+  configs/e3_shared.yaml: OK

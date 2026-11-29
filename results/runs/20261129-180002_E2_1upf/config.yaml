@@ -1,0 +1,38 @@
+experiment: E2            # E0a | E0b | E1 | E2 | E3
+label: 1upf              # 1upf = TOPO=1upf (base compose); 2upf = TOPO=2upf (docker-compose.2upf.yaml)
+mode: tunnel              # idle | loopback | tunnel
+# Topology: UE-A and UE-B both on UPF1 (p1-upf, cpuset 2,3); UPF2 not running.
+# Datapath: go-upf + gtp5g. Same two UEs and the same two flows in both topologies; only the UPF count differs.
+
+rapl_domain: /sys/class/powercap/intel-rapl:0
+sample_hz: 1
+monitor_cores: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]  # UPF1 2-3, UPF2 4-5 (2upf only), generator 6-11
+throttle_temp_c: 95       # step flagged if package temp reaches this
+freq_floor_mhz: 0
+
+repetitions: 3
+warmup_s: 30
+measure_s: 120
+cooldown_s: 10
+idle_s: 600               # only for mode: idle
+
+max_rate_mbps: 500        # total over both flows; dual-UE check 2026-11-29: 500 -> 0.01-0.05% loss/flow in both topologies
+load_steps_pct: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+udp_len: 1372             # UE tun MTU 1400 - 28 (IP+UDP): no fragmentation
+generator_cores: "6-11"
+
+flows:                    # 'share' splits the total rate: 50/50 over the two UEs
+  - name: ueA_sst1
+    container: p1-ueransim
+    bind_iface: uesimtun0 # UE-A imsi-...0076, SST1, 10.60.0.0/16 -> always UPF1
+    server_ip: 10.100.210.200
+    server_port: 5201
+    server_container: p1-dn
+    share: 0.5
+  - name: ueB_sst2
+    container: p1-ueransim
+    bind_iface: uesimtun1 # UE-B imsi-...0001, SST2, 10.61.0.0/16 -> UPF1 (1upf) or UPF2 (2upf)
+    server_ip: 10.100.210.200
+    server_port: 5202
+    server_container: p1-dn
+    share: 0.5

@@ -1,0 +1,189 @@
+[2026-11-29 13:03:57] === E2 chain start (A-B-B-A: 1upf 2upf 2upf 1upf) ===
+[2026-11-29 13:03:58] preflight PASSED
+[2026-11-29 13:03:58] 5GC stack down
+[2026-11-29 13:05:25] ---- segment 1: 1upf ----
+[2026-11-29 13:05:46] topology 1upf: containers p1-upf  dn routes: 1
+[2026-11-29 13:06:15] 1upf UE check try 1: A=10.60.0.1 ping 10/10 loss 0% | B=10.61.0.1 ping 10/10 loss 0% | UPF1 rx A/B 66/66 MB, UPF2 rx A/B 0/0 MB -> placement ok
+[2026-11-29 13:08:16] preflight PASSED
+[2026-11-29 13:08:16] RUN configs/e2_1upf_idle.yaml
+[idle] rep 1: sampling 600s ...
+Done -> results/runs/20261129-130817_E2_1upf
+[2026-11-29 13:18:19] preflight PASSED
+[2026-11-29 13:18:19] RUN configs/e2_1upf.yaml
+[1upf] rep 1 load 10% -> 50.0 Mbit/s
+[1upf] rep 1 load 20% -> 100.0 Mbit/s
+[1upf] rep 1 load 30% -> 150.0 Mbit/s
+[1upf] rep 1 load 40% -> 200.0 Mbit/s
+[1upf] rep 1 load 50% -> 250.0 Mbit/s
+[1upf] rep 1 load 60% -> 300.0 Mbit/s
+[1upf] rep 1 load 70% -> 350.0 Mbit/s
+[1upf] rep 1 load 80% -> 400.0 Mbit/s
+[1upf] rep 1 load 90% -> 450.0 Mbit/s
+[1upf] rep 1 load 100% -> 500.0 Mbit/s
+[1upf] rep 2 load 10% -> 50.0 Mbit/s
+[1upf] rep 2 load 20% -> 100.0 Mbit/s
+[1upf] rep 2 load 30% -> 150.0 Mbit/s
+[1upf] rep 2 load 40% -> 200.0 Mbit/s
+[1upf] rep 2 load 50% -> 250.0 Mbit/s
+[1upf] rep 2 load 60% -> 300.0 Mbit/s
+[1upf] rep 2 load 70% -> 350.0 Mbit/s
+[1upf] rep 2 load 80% -> 400.0 Mbit/s
+[1upf] rep 2 load 90% -> 450.0 Mbit/s
+[1upf] rep 2 load 100% -> 500.0 Mbit/s
+[1upf] rep 3 load 10% -> 50.0 Mbit/s
+[1upf] rep 3 load 20% -> 100.0 Mbit/s
+[1upf] rep 3 load 30% -> 150.0 Mbit/s
+[1upf] rep 3 load 40% -> 200.0 Mbit/s
+[1upf] rep 3 load 50% -> 250.0 Mbit/s
+[1upf] rep 3 load 60% -> 300.0 Mbit/s
+[1upf] rep 3 load 70% -> 350.0 Mbit/s
+[1upf] rep 3 load 80% -> 400.0 Mbit/s
+[1upf] rep 3 load 90% -> 450.0 Mbit/s
+[1upf] rep 3 load 100% -> 500.0 Mbit/s
+Done -> results/runs/20261129-131819_E2_1upf
+[2026-11-29 14:38:50] ---- segment 2: 2upf ----
+[2026-11-29 14:39:21] topology 2upf: containers p1-upf p1-upf2  dn routes: 2
+[2026-11-29 14:40:24] 2upf UE check try 1: A=10.60.0.1 ping 10/10 loss 0% | B=10.61.0.1 ping 10/10 loss 0% | UPF1 rx A/B 66/0 MB, UPF2 rx A/B 0/66 MB -> placement ok
+[2026-11-29 14:42:26] preflight PASSED
+[2026-11-29 14:42:26] RUN configs/e2_2upf_idle.yaml
+[idle] rep 1: sampling 600s ...
+Done -> results/runs/20261129-144226_E2_2upf
+[2026-11-29 14:52:28] preflight PASSED
+[2026-11-29 14:52:28] RUN configs/e2_2upf.yaml
+[2upf] rep 1 load 10% -> 50.0 Mbit/s
+[2upf] rep 1 load 20% -> 100.0 Mbit/s
+[2upf] rep 1 load 30% -> 150.0 Mbit/s
+[2upf] rep 1 load 40% -> 200.0 Mbit/s
+[2upf] rep 1 load 50% -> 250.0 Mbit/s
+[2upf] rep 1 load 60% -> 300.0 Mbit/s
+[2upf] rep 1 load 70% -> 350.0 Mbit/s
+[2upf] rep 1 load 80% -> 400.0 Mbit/s
+[2upf] rep 1 load 90% -> 450.0 Mbit/s
+[2upf] rep 1 load 100% -> 500.0 Mbit/s
+[2upf] rep 2 load 10% -> 50.0 Mbit/s
+[2upf] rep 2 load 20% -> 100.0 Mbit/s
+[2upf] rep 2 load 30% -> 150.0 Mbit/s
+[2upf] rep 2 load 40% -> 200.0 Mbit/s
+[2upf] rep 2 load 50% -> 250.0 Mbit/s
+[2upf] rep 2 load 60% -> 300.0 Mbit/s
+[2upf] rep 2 load 70% -> 350.0 Mbit/s
+[2upf] rep 2 load 80% -> 400.0 Mbit/s
+[2upf] rep 2 load 90% -> 450.0 Mbit/s
+[2upf] rep 2 load 100% -> 500.0 Mbit/s
+[2upf] rep 3 load 10% -> 50.0 Mbit/s
+[2upf] rep 3 load 20% -> 100.0 Mbit/s
+[2upf] rep 3 load 30% -> 150.0 Mbit/s
+[2upf] rep 3 load 40% -> 200.0 Mbit/s
+[2upf] rep 3 load 50% -> 250.0 Mbit/s
+[2upf] rep 3 load 60% -> 300.0 Mbit/s
+[2upf] rep 3 load 70% -> 350.0 Mbit/s
+[2upf] rep 3 load 80% -> 400.0 Mbit/s
+[2upf] rep 3 load 90% -> 450.0 Mbit/s
+[2upf] rep 3 load 100% -> 500.0 Mbit/s
+Done -> results/runs/20261129-145228_E2_2upf
+[2026-11-29 16:13:00] ---- segment 3: 2upf ----
+[2026-11-29 16:13:20] topology 2upf: containers p1-upf p1-upf2  dn routes: 2
+[2026-11-29 16:13:50] 2upf UE check try 1: A=10.60.0.2 ping 10/10 loss 0% | B=10.61.0.2 ping 10/10 loss 0% | UPF1 rx A/B 66/0 MB, UPF2 rx A/B 0/66 MB -> placement ok
+[2026-11-29 16:15:51] preflight PASSED
+[2026-11-29 16:15:51] RUN configs/e2_2upf_idle.yaml
+[idle] rep 1: sampling 600s ...
+Done -> results/runs/20261129-161551_E2_2upf
+[2026-11-29 16:25:54] preflight PASSED
+[2026-11-29 16:25:54] RUN configs/e2_2upf.yaml
+[2upf] rep 1 load 10% -> 50.0 Mbit/s
+[2upf] rep 1 load 20% -> 100.0 Mbit/s
+[2upf] rep 1 load 30% -> 150.0 Mbit/s
+[2upf] rep 1 load 40% -> 200.0 Mbit/s
+[2upf] rep 1 load 50% -> 250.0 Mbit/s
+[2upf] rep 1 load 60% -> 300.0 Mbit/s
+[2upf] rep 1 load 70% -> 350.0 Mbit/s
+[2upf] rep 1 load 80% -> 400.0 Mbit/s
+[2upf] rep 1 load 90% -> 450.0 Mbit/s
+[2upf] rep 1 load 100% -> 500.0 Mbit/s
+[2upf] rep 2 load 10% -> 50.0 Mbit/s
+[2upf] rep 2 load 20% -> 100.0 Mbit/s
+[2upf] rep 2 load 30% -> 150.0 Mbit/s
+[2upf] rep 2 load 40% -> 200.0 Mbit/s
+[2upf] rep 2 load 50% -> 250.0 Mbit/s
+[2upf] rep 2 load 60% -> 300.0 Mbit/s
+[2upf] rep 2 load 70% -> 350.0 Mbit/s
+[2upf] rep 2 load 80% -> 400.0 Mbit/s
+[2upf] rep 2 load 90% -> 450.0 Mbit/s
+[2upf] rep 2 load 100% -> 500.0 Mbit/s
+[2upf] rep 3 load 10% -> 50.0 Mbit/s
+[2upf] rep 3 load 20% -> 100.0 Mbit/s
+[2upf] rep 3 load 30% -> 150.0 Mbit/s
+[2upf] rep 3 load 40% -> 200.0 Mbit/s
+[2upf] rep 3 load 50% -> 250.0 Mbit/s
+[2upf] rep 3 load 60% -> 300.0 Mbit/s
+[2upf] rep 3 load 70% -> 350.0 Mbit/s
+[2upf] rep 3 load 80% -> 400.0 Mbit/s
+[2upf] rep 3 load 90% -> 450.0 Mbit/s
+[2upf] rep 3 load 100% -> 500.0 Mbit/s
+Done -> results/runs/20261129-162554_E2_2upf
+[2026-11-29 17:46:25] ---- segment 4: 1upf ----
+[2026-11-29 17:46:56] topology 1upf: containers p1-upf  dn routes: 1
+[2026-11-29 17:47:58] 1upf UE check try 1: A=10.60.0.1 ping 10/10 loss 0% | B=10.61.0.1 ping 10/10 loss 0% | UPF1 rx A/B 66/66 MB, UPF2 rx A/B 0/0 MB -> placement ok
+[2026-11-29 17:50:00] preflight PASSED
+[2026-11-29 17:50:00] RUN configs/e2_1upf_idle.yaml
+[idle] rep 1: sampling 600s ...
+Done -> results/runs/20261129-175000_E2_1upf
+[2026-11-29 18:00:02] preflight PASSED
+[2026-11-29 18:00:02] RUN configs/e2_1upf.yaml
+[1upf] rep 1 load 10% -> 50.0 Mbit/s
+[1upf] rep 1 load 20% -> 100.0 Mbit/s
+[1upf] rep 1 load 30% -> 150.0 Mbit/s
+[1upf] rep 1 load 40% -> 200.0 Mbit/s
+[1upf] rep 1 load 50% -> 250.0 Mbit/s
+[1upf] rep 1 load 60% -> 300.0 Mbit/s
+[1upf] rep 1 load 70% -> 350.0 Mbit/s
+[1upf] rep 1 load 80% -> 400.0 Mbit/s
+[1upf] rep 1 load 90% -> 450.0 Mbit/s
+[1upf] rep 1 load 100% -> 500.0 Mbit/s
+[1upf] rep 2 load 10% -> 50.0 Mbit/s
+[1upf] rep 2 load 20% -> 100.0 Mbit/s
+[1upf] rep 2 load 30% -> 150.0 Mbit/s
+[1upf] rep 2 load 40% -> 200.0 Mbit/s
+[1upf] rep 2 load 50% -> 250.0 Mbit/s
+[1upf] rep 2 load 60% -> 300.0 Mbit/s
+[1upf] rep 2 load 70% -> 350.0 Mbit/s
+[1upf] rep 2 load 80% -> 400.0 Mbit/s
+[1upf] rep 2 load 90% -> 450.0 Mbit/s
+[1upf] rep 2 load 100% -> 500.0 Mbit/s
+[1upf] rep 3 load 10% -> 50.0 Mbit/s
+[1upf] rep 3 load 20% -> 100.0 Mbit/s
+[1upf] rep 3 load 30% -> 150.0 Mbit/s
+[1upf] rep 3 load 40% -> 200.0 Mbit/s
+[1upf] rep 3 load 50% -> 250.0 Mbit/s
+[1upf] rep 3 load 60% -> 300.0 Mbit/s
+[1upf] rep 3 load 70% -> 350.0 Mbit/s
+[1upf] rep 3 load 80% -> 400.0 Mbit/s
+[1upf] rep 3 load 90% -> 450.0 Mbit/s
+[1upf] rep 3 load 100% -> 500.0 Mbit/s
+Done -> results/runs/20261129-180002_E2_1upf
+[2026-11-29 19:20:34] analyze
+## Analysis notes (auto)
+
+- Excluded steps (configs/exclusions.yaml): 4
+  - 20261128-233018_E1_gtp5g rep 1 load 40%: 7.740 W — unattended apt job (apt-daily.service + packagekit) during the measure window
+  - 20261129-060929_E1_gtp5g rep 1 load 90%: 11.105 W — unattended-upgrade (apt-daily-upgrade.service) installed packages during the measure windows
+  - 20261129-060929_E1_gtp5g rep 1 load 100%: 11.999 W — unattended-upgrade (apt-daily-upgrade.service) installed packages during the measure windows
+  - 20261129-060929_E1_gtp5g rep 3 load 30%: 7.547 W — snapd auto-refresh (Firefox snap downloaded, mounted and post-refresh hooks run) during the measure window
+- Outlier candidates (>5% from group median, NOT excluded; check journalctl): 2
+  - 20261129-162554_E2_2upf rep 3 load 10%: 4.956 W (median 5.232 W)
+  - 20261129-180002_E2_1upf rep 2 load 30%: 6.545 W (median 6.901 W)
+- Throttled steps flagged: 0
+- Host idle (E0a): 2.52 W
+- Generator baseline (E0b) steps: 10
+- E2 break-even (2upf cheaper than 1upf): 20
+- E3 not run yet (needs labels 'dedicated' and 'shared')
+Wrote results/summary/ and results/figures/
+[2026-11-29 19:20:49] === E2 chain done ===
+  configs/e2_1upf_idle.yaml: OK
+  configs/e2_1upf.yaml: OK
+  configs/e2_2upf_idle.yaml: OK
+  configs/e2_2upf.yaml: OK
+  configs/e2_2upf_idle.yaml: OK
+  configs/e2_2upf.yaml: OK
+  configs/e2_1upf_idle.yaml: OK
+  configs/e2_1upf.yaml: OK

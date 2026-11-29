@@ -1,0 +1,31 @@
+# Paper A E2, topology "2upf": adds a second go-upf + gtp5g UPF (p1-upf2) and switches the SMF to smfcfg-2upf.yaml,
+# which steers SST2 (UE-B, 10.61.0.0/16) to UPF2 while SST1 (UE-A, 10.60.0.0/16) stays on UPF1.
+# Topology "1upf" = base compose only (UPF2 does not exist; both UEs on UPF1).
+# Use via: TOPO=2upf bash scripts/dc.sh up -d   (same TOPO= for every command on a running stack)
+services:
+  free5gc-upf2:
+    container_name: p1-upf2
+    image: free5gc/upf:v4.2.3
+    command: bash -c "./upf-iptables.sh && ./upf -c ./config/upfcfg.yaml"
+    cpuset: "4,5"            # Paper A: second UPF on its own P-core (HT pair 4-5); UPF1 stays on 2,3
+    volumes:
+      - ./config/upfcfg2.yaml:/free5gc/config/upfcfg.yaml
+      - ./config/upf-iptables.sh:/free5gc/upf-iptables.sh
+    cap_add:
+      - NET_ADMIN
+    networks:
+      privnet:
+        ipv4_address: 10.100.210.101   # static: DN routes 10.61.0.0/16 back via this
+        aliases:
+          - upf2.free5gc.org
+
+  free5gc-smf:
+    volumes:
+      - ./config/smfcfg-2upf.yaml:/free5gc/config/smfcfg.yaml
+    depends_on:
+      - free5gc-upf2
+
+  dn:
+    command: sh -c "ethtool -K eth0 tx off >/dev/null && ip route add 10.60.0.0/14 via 10.100.210.100 && ip route add 10.61.0.0/16 via 10.100.210.101 && exec sleep infinity"
+    depends_on:
+      - free5gc-upf2

@@ -1,0 +1,51 @@
+# Paper A E3, topology "dedicated" (TOPO=3upf): one go-upf + gtp5g UPF per slice.
+#   UPF1 p1-upf  (cpuset 2,3)  SST1 eMBB   10.60.0.0/16
+#   UPF2 p1-upf2 (cpuset 4,5)  SST2 URLLC  10.61.0.0/16
+#   UPF3 p1-upf3 (cpuset 0,1)  SST3 mMTC   10.62.0.0/16   (P-core 0; cores 6-11 are the generator, 12-15 are E-cores)
+# Topology "shared" = base compose (TOPO=1upf): UPF1 serves all three slices (smfcfg.yaml + upfcfg.yaml with 10.62).
+# Use via: TOPO=3upf bash scripts/dc.sh up -d
+services:
+  free5gc-upf2:
+    container_name: p1-upf2
+    image: free5gc/upf:v4.2.3
+    command: bash -c "./upf-iptables.sh && ./upf -c ./config/upfcfg.yaml"
+    cpuset: "4,5"
+    volumes:
+      - ./config/upfcfg2.yaml:/free5gc/config/upfcfg.yaml
+      - ./config/upf-iptables.sh:/free5gc/upf-iptables.sh
+    cap_add:
+      - NET_ADMIN
+    networks:
+      privnet:
+        ipv4_address: 10.100.210.101
+        aliases:
+          - upf2.free5gc.org
+
+  free5gc-upf3:
+    container_name: p1-upf3
+    image: free5gc/upf:v4.2.3
+    command: bash -c "./upf-iptables.sh && ./upf -c ./config/upfcfg.yaml"
+    cpuset: "0,1"
+    volumes:
+      - ./config/upfcfg3.yaml:/free5gc/config/upfcfg.yaml
+      - ./config/upf-iptables.sh:/free5gc/upf-iptables.sh
+    cap_add:
+      - NET_ADMIN
+    networks:
+      privnet:
+        ipv4_address: 10.100.210.102
+        aliases:
+          - upf3.free5gc.org
+
+  free5gc-smf:
+    volumes:
+      - ./config/smfcfg-3upf.yaml:/free5gc/config/smfcfg.yaml
+    depends_on:
+      - free5gc-upf2
+      - free5gc-upf3
+
+  dn:
+    command: sh -c "ethtool -K eth0 tx off >/dev/null && ip route add 10.60.0.0/16 via 10.100.210.100 && ip route add 10.61.0.0/16 via 10.100.210.101 && ip route add 10.62.0.0/16 via 10.100.210.102 && exec sleep infinity"
+    depends_on:
+      - free5gc-upf2
+      - free5gc-upf3

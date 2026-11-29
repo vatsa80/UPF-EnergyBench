@@ -187,10 +187,26 @@ def main() -> None:
         a = agg(e2, "mean_power_w").pivot(index="load_pct", columns="label", values="mean")
         one, two = sorted(a.columns, key=lambda s: ("2" in s, s))
         a["diff_two_minus_one_W"] = a[two] - a[one]
-        cheaper = a.index[a["diff_two_minus_one_W"] < 0]
-        be = int(cheaper.min()) if len(cheaper) else "none"
+        # Welch 95% CI and p-value of the difference per load. Break-even = lowest load from which `two` is
+        # significantly cheaper (CI upper bound < 0) at that and every higher load; a negative mean alone is noise.
+        lo, hi, pv = [], [], []
+        for L in a.index:
+            x = e2[(e2["load_pct"] == L) & (e2["label"] == two)]["mean_power_w"].to_numpy()
+            y = e2[(e2["load_pct"] == L) & (e2["label"] == one)]["mean_power_w"].to_numpy()
+            r = stats.ttest_ind(x, y, equal_var=False)
+            ci = r.confidence_interval(0.95)
+            lo.append(ci.low); hi.append(ci.high); pv.append(r.pvalue)
+        a["diff_ci95_low"], a["diff_ci95_high"], a["welch_p"] = lo, hi, pv
+        sig_cheaper = (a["diff_ci95_high"] < 0).to_numpy()
+        be = "none"
+        for k in range(len(a)):
+            if sig_cheaper[k:].all():
+                be = int(a.index[k]); break
         a.assign(break_even_load_pct=be).to_csv(SUM / "e2_breakeven.csv")
-        notes.append(f"- E2 break-even ({two} cheaper than {one}): {be}")
+        sig_more = [int(L) for L, h in zip(a.index, a["diff_ci95_low"]) if h > 0]
+        notes.append(f"- E2 break-even ({two} significantly cheaper than {one} from this load up, Welch 95% CI): {be}")
+        notes.append(f"- E2 loads where {two} costs significantly MORE than {one}: {sig_more or 'none'}"
+                     f"; diff range {a['diff_two_minus_one_W'].min():+.3f} to {a['diff_two_minus_one_W'].max():+.3f} W")
         fig, ax = plt.subplots(figsize=(5, 3.4))
         e2a = agg(e2, "mean_power_w")
         for i, lab in enumerate([one, two]):
@@ -218,9 +234,21 @@ def main() -> None:
             "E_shared_J": s[("mean", "shared")], "E_shared_ci": s[("ci95", "shared")],
         })
         out["sharing_gain_pct"] = (out["E_dedicated_J"] - out["E_shared_J"]) / out["E_dedicated_J"] * 100
+        # Welch 95% CI and p of the package-power difference (dedicated - shared) per mix level, as for E2.
+        lo, hi, pv, dw = [], [], [], []
+        for L in out.index:
+            x = e3[(e3["load_pct"] == L) & (e3["label"] == "dedicated")]["mean_power_w"].to_numpy()
+            y = e3[(e3["load_pct"] == L) & (e3["label"] == "shared")]["mean_power_w"].to_numpy()
+            r = stats.ttest_ind(x, y, equal_var=False)
+            ci = r.confidence_interval(0.95)
+            dw.append(x.mean() - y.mean()); lo.append(ci.low); hi.append(ci.high); pv.append(r.pvalue)
+        out["diff_ded_minus_shared_W"], out["diff_ci95_low"], out["diff_ci95_high"], out["welch_p"] = dw, lo, hi, pv
         out.to_csv(SUM / "e3_sharing.csv")
         gain_txt = f"{out['sharing_gain_pct'].mean():.1f}% (range {out['sharing_gain_pct'].min():.1f}" \
-                   f"-{out['sharing_gain_pct'].max():.1f}%)"
+                   f" to {out['sharing_gain_pct'].max():.1f}%)"
+        sig = [int(L) for L, a, b in zip(out.index, out["diff_ci95_low"], out["diff_ci95_high"]) if a > 0 or b < 0]
+        notes.append(f"- E3 sharing gain (dedicated - shared energy, % of dedicated): {gain_txt}; "
+                     f"mix levels with a significant difference (Welch 95% CI): {sig or 'none'}")
         fig, ax = plt.subplots(figsize=(5, 3.4))
         xs = np.arange(len(out))
         ax.bar(xs - .2, out["E_dedicated_J"], .4, yerr=out["E_dedicated_ci"], color="0.3", capsize=3,

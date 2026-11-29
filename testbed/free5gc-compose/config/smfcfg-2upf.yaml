@@ -1,0 +1,140 @@
+info:
+  version: 1.0.7
+  description: SMF config for paper 2 multi-S-NSSAI isolation experiment
+
+configuration:
+  smfName: SMF
+  sbi:
+    scheme: http
+    registerIPv4: smf.free5gc.org
+    bindingIPv4: smf.free5gc.org
+    port: 8000
+    tls:
+      key: cert/smf.key
+      pem: cert/smf.pem
+  serviceNameList:
+    - nsmf-pdusession
+    - nsmf-event-exposure
+    - nsmf-oam
+    - nsmf-callback
+  snssaiInfos:
+    # eMBB slice
+    - sNssai:
+        sst: 1
+        sd: 010203
+      dnnInfos:
+        - dnn: internet
+          dns:
+            ipv4: 8.8.8.8
+            ipv6: 2001:4860:4860::8888
+    # URLLC slice
+    - sNssai:
+        sst: 2
+        sd: 010203
+      dnnInfos:
+        - dnn: internet
+          dns:
+            ipv4: 8.8.8.8
+            ipv6: 2001:4860:4860::8888
+    # mMTC slice
+    - sNssai:
+        sst: 3
+        sd: 010203
+      dnnInfos:
+        - dnn: internet
+          dns:
+            ipv4: 8.8.8.8
+            ipv6: 2001:4860:4860::8888
+  plmnList:
+    - mcc: 208
+      mnc: 93
+  locality: area1
+  pfcp:
+    nodeID: smf.free5gc.org
+    listenAddr: smf.free5gc.org
+    externalAddr: smf.free5gc.org
+  userplaneInformation:   # Paper A E2 TOPO=2upf: UPF serves SST1+SST3, UPF2 serves SST2 (UE-B)
+    upNodes:
+      gNB1:
+        type: AN
+      UPF:
+        type: UPF
+        nodeID: upf.free5gc.org
+        addr: upf.free5gc.org
+        sNssaiUpfInfos:
+          - sNssai:
+              sst: 1
+              sd: 010203
+            dnnUpfInfoList:
+              - dnn: internet
+                pools:
+                  - cidr: 10.60.0.0/16
+                staticPools:
+                  - cidr: 10.60.100.0/24
+          - sNssai:
+              sst: 3
+              sd: 010203
+            dnnUpfInfoList:
+              - dnn: internet
+                pools:
+                  - cidr: 10.62.0.0/16
+                staticPools:
+                  - cidr: 10.62.100.0/24
+        interfaces:
+          - interfaceType: N3
+            endpoints:
+              - upf.free5gc.org
+            networkInstances:
+              - internet
+      UPF2:
+        type: UPF
+        nodeID: upf2.free5gc.org
+        addr: upf2.free5gc.org
+        sNssaiUpfInfos:
+          - sNssai:
+              sst: 2
+              sd: 010203
+            dnnUpfInfoList:
+              - dnn: internet
+                pools:
+                  - cidr: 10.61.0.0/16
+                staticPools:
+                  - cidr: 10.61.100.0/24
+        interfaces:
+          - interfaceType: N3
+            endpoints:
+              - upf2.free5gc.org
+            networkInstances:
+              - internet
+    links:
+      - A: gNB1
+        B: UPF
+      - A: gNB1
+        B: UPF2
+  t3591:
+    enable: true
+    expireTime: 16s
+    maxRetryTimes: 3
+  t3592:
+    enable: true
+    expireTime: 16s
+    maxRetryTimes: 3
+  nrfUri: http://nrf.free5gc.org:8000
+  nrfCertPem: cert/nrf.pem
+  urrPeriod: 10
+  urrThreshold: 100000000 # Paper A: 100 MB (upstream 1000 B caused a usage report per ~1 KB)
+  requestedUnit: 1000
+  metrics:
+    enable: true
+    scheme: http
+    bindingIPv4: smf.free5gc.org
+    port: 9091
+    tls:
+      pem: cert/smf.pem
+      key: cert/smf.key
+    namespace: free5gc
+
+logger:
+  enable: true
+  level: info
+  reportCaller: false

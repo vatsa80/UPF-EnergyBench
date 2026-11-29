@@ -211,6 +211,112 @@
   are active, if snap auto-refresh is not held, or if apt/dpkg/unattended-upgrade/packagekitd/fwupdmgr/mandb run.
   `--fix` stops the timers (until reboot) and runs `snap refresh --hold=12h` (sudo).
 
+## 2026-11-29 — E2 setup (RQ2: 1 UPF vs 2 UPFs, same total load)
+- Datapath for E2: go-upf + gtp5g (free5GC reference UPF; no veth XDP helper needed). eUPF E2 not planned yet.
+- Steering by slice, using the existing multi-S-NSSAI SMF/AMF/NSSF/gNB/DB config (no DB change):
+  UE-A = imsi-...0076, SST1, 10.60.0.0/16 (uecfg.yaml, uesimtun0) -> always UPF1;
+  UE-B = imsi-...0001, SST2, 10.61.0.0/16 (new uecfg2.yaml, imei ...810, uesimtun1) -> UPF1 (1upf) or UPF2 (2upf).
+  Both UEs run as two nr-ue processes in p1-ueransim (attach order A then B gives uesimtun0/uesimtun1).
+  Both slices carry identical best-effort UDP; the slice is only the steering mechanism.
+- TOPO=1upf (label 1upf) = base compose: one UPF (p1-upf, cpuset 2,3) serves SST1+SST2; UPF2 does not exist.
+  TOPO=2upf (label 2upf) = + docker-compose.2upf.yaml: p1-upf2 (go-upf+gtp5g, 10.100.210.101, alias upf2.free5gc.org,
+  cpuset 4,5, config/upfcfg2.yaml: dnnList 10.61.0.0/16), SMF mounts config/smfcfg-2upf.yaml (UPF: SST1+SST3,
+  UPF2: SST2, links gNB1-UPF and gNB1-UPF2), DN adds route 10.61.0.0/16 via .101.
+  `dc.sh` takes TOPO=1upf|2upf; switching back uses `dc.sh up -d --remove-orphans` (removes p1-upf2, recreates smf+dn).
+  Base compose: p1-ueransim also mounts config/uecfg2.yaml (unused in E1).
+- Verified: both UPFs PFCP-associated; 5 s @100 Mb/s per UE -> UPF eth0 rx +66 MB on the intended UPF, 0 MB on the
+  other (2upf: A->UPF1 only, B->UPF2 only; 1upf: both -> UPF1).
+- Dual-UE load (2 flows x half the total, 20 s): 2upf 500 -> 0.03-0.05% loss/flow, 600 -> 0.6%, 700 -> 4.8%;
+  1upf 500 -> 0.01-0.04%, 600 -> 1.0%, 700 -> 5.3%. => max_rate_mbps 500 (total) kept for E2.
+  Limit is the same in both topologies -> still generator-bound (UERANSIM); the single UPF is never saturated in E2,
+  so E2 measures the fixed+per-bit cost of running a second UPF below saturation, not a capacity break-even.
+- Configs: e2_1upf.yaml / e2_2upf.yaml (tunnel, 3 reps, flows ueA_sst1 :5201 + ueB_sst2 :5202, share 0.5 each,
+  monitor_cores 2-11) and e2_*_idle.yaml (1 x 600 s, both UEs attached).
+- Run script scripts/e2_run.sh: balanced A-B-B-A order (1upf, 2upf, 2upf, 1upf) -> 6 reps + 2 idle runs per topology;
+  per segment: switch topology, attach both UEs, check IPs/pings/UDP loss/per-UPF placement (3 tries), 120 s settle.
+  Sweep smoke test (2 flows, outside results/): 500 Mb/s total -> 499.9 Mb/s, 0.02% loss.
+
+## 2026-11-29 — E2 chain (scripts/e2_run.sh, A-B-B-A: 1upf 2upf 2upf 1upf)
+- configs/e2_1upf_idle.yaml: OK
+- configs/e2_1upf.yaml: OK
+- configs/e2_2upf_idle.yaml: OK
+- configs/e2_2upf.yaml: OK
+- configs/e2_2upf_idle.yaml: OK
+- configs/e2_2upf.yaml: OK
+- configs/e2_1upf_idle.yaml: OK
+- configs/e2_1upf.yaml: OK
+- Full log: results/summary/e2-20261129-1303.log
+
+## 2026-11-29 — E2 results review (run 13:03-19:21, scripts/e2_run.sh, A-B-B-A)
+- All 8 stages OK; all 4 UE/placement checks passed on try 1 (UPF1 rx A/B 66/66 MB in 1upf; 66/0 + UPF2 0/66 MB in 2upf).
+  Runs: 1upf 20261129-131819 + 20261129-180002; 2upf 20261129-145228 + 20261129-162554 (n=6 per load per topology).
+- 0 throttled steps; max pkg temp 53 C; loss <0.04 % at every step; achieved = target rate in both topologies.
+- **Result:** 2upf - 1upf package power is between -0.02 and +0.19 W at every load. Only at 100 % is it significant
+  (+0.040 W, 95% CI +0.021..+0.058, Welch p=0.001, i.e. +0.4 %). 10 % (+0.17 W, p=0.06) and 60 % (+0.19 W, p=0.09) lean the
+  same way but are not significant. No load at which 2 UPFs is cheaper -> **no break-even** within the generator-bound range.
+- analyze.py changed: the old break-even rule took the first load with a negative mean difference (gave "20 %", which was
+  noise, diff -0.014 W, p=0.84). It now requires the Welch 95% CI of (2upf-1upf) to lie below 0 at that load and all higher
+  loads; e2_breakeven.csv gained diff_ci95_low/high and welch_p columns. Paper: cite "none".
+- Interpretation for RQ2: a second, lightly loaded gtp5g UPF (go-upf process + kernel module path, cores 4-5) adds no
+  measurable package power up to 500 Mb/s total; splitting gives no saving either, because neither UPF is near saturation
+  (UPF cores 1-5 % busy). The break-even question cannot be answered on this generator-bound testbed.
+- Generator artefact (not a UPF effect): power drops from 70 % to 80 % in every rep of both topologies (~10.3 -> 9.05 W).
+  Per flow this is 175 -> 200 Mb/s. E1 (one flow) shows the same dip at 150 -> 200 Mb/s (30 -> 40 %), and E0b (loopback, no
+  UERANSIM) does not. So it is a UERANSIM/iperf3 behaviour change near 200 Mb/s per flow. It affects both arms equally.
+- Idle runs (10 min, both UEs attached): 1upf 2.91 / 2.64 W, 2upf 2.59 / 2.55 W. Spread between same-topology runs
+  (0.26 W) is larger than the topology difference, so idle cost of the 2nd UPF is not resolvable.
+- Outlier candidates (2, both LOW readings: 2upf rep 3 10 % 4.96 W; 1upf rep 2 30 % 6.55 W). A background job cannot lower
+  power, so there is no basis under the exclusion rule; kept.
+
+## 2026-11-29 — E3 setup (RQ3: 3 slices on 3 dedicated UPFs vs 1 shared UPF), go-upf + gtp5g
+- Slices / UEs (subscribers already in the DB; AMF/NSSF/gNB already had SST1-3, SD 010203):
+  UE-A imsi-208930000000076 SST1 eMBB 10.60/16 (uecfg.yaml); UE-B imsi-...0001 SST2 URLLC 10.61/16 (uecfg2.yaml);
+  UE-C imsi-...0351 SST3 mMTC 10.62/16 (new testbed/free5gc-compose/config/uecfg3.yaml, imei ...3811, mounted in ueransim).
+- shared = base compose (TOPO=1upf): smfcfg.yaml already put SST1/2/3 on UPF1. Changed upfcfg.yaml: dnnList gained
+  10.62.0.0/16 (UPF1 had only 10.60 and 10.61). This also applies to E1/E2's UPF1 config if re-run; no effect on their slices.
+- dedicated = TOPO=3upf (new docker-compose.3upf.yaml + scripts/dc.sh case): UPF1 p1-upf SST1 (cpuset 2,3), UPF2 p1-upf2
+  SST2 (4,5, upfcfg2.yaml), UPF3 p1-upf3 SST3 (cpuset 0,1 = P-core 0, 10.100.210.102, new upfcfg3.yaml), SMF uses new
+  smfcfg-3upf.yaml (one UPF per slice, links gNB1-UPF/UPF2/UPF3). DN routes 10.60/10.61/10.62 via .100/.101/.102.
+  UPF3 on P-core 0 (not E-cores 12-15) so all UPFs are on the same core type; core 0 also runs unpinned host tasks.
+- Checks 2026-11-29 19:25-19:33: all 3 UPFs PFCP-associated; 3-UE check (scripts/e3_run.sh, E3_CHECK=...) PASS in both
+  topologies; placement by UPF eth0 rx: dedicated A/B/C -> 66 MB on UPF1/UPF2/UPF3 only; shared -> 66 MB each on UPF1.
+- Traffic mix: eMBB 70 % / URLLC 20 % / mMTC 10 % of the total (flow 'share'), same 1372 B UDP payload for all slices
+  (no per-slice packet size or latency traffic model -> state as a limitation). load_steps_pct = mix level 10..100 %.
+- max_rate_mbps = 450 for E3 (not 500): with 3 concurrent flows the 350 Mb/s eMBB flow lost 0.88/1.41/1.32 % (shared) and
+  1.57 % (dedicated) at 500 total; at 450 it lost 0.31 % (shared) and 0.26/0.49 % (dedicated); URLLC/mMTC <0.01 %.
+  Same in both topologies -> generator (UERANSIM nr-ue/gNB) limit, not UPF.
+- Sweep smoke test (dedicated, 2 steps, written to scratchpad, not results/): 3 flows, 450 Mb/s at 0.16 % loss.
+- Run plan: scripts/e3_run.sh, A-B-B-A shared/dedicated/dedicated/shared, 6 reps + 2 idle runs per label, ~6.3 h.
+  monitor_cores [0..11].
+
+## 2026-11-30 — E3 chain (scripts/e3_run.sh, A-B-B-A: shared dedicated dedicated shared)
+- configs/e3_shared_idle.yaml: OK
+- configs/e3_shared.yaml: OK
+- configs/e3_dedicated_idle.yaml: OK
+- configs/e3_dedicated.yaml: OK
+- configs/e3_dedicated_idle.yaml: OK
+- configs/e3_dedicated.yaml: OK
+- configs/e3_shared_idle.yaml: OK
+- configs/e3_shared.yaml: OK
+- Full log: results/summary/e3-20261129-1941.log
+
+## 2026-11-30 — E3 results review (run 2026-11-29 19:41 - 2026-11-30 01:59, scripts/e3_run.sh, A-B-B-A)
+- All 8 stages OK; all 4 three-UE checks passed on try 1 (placement: shared -> 66 MB per UE on UPF1 only; dedicated ->
+  UE-A/B/C 66 MB on UPF1/UPF2/UPF3 only). Runs: shared 20261129-195536 + 20261130-003834; dedicated 20261129-213016 +
+  20261129-230355 (n=6 per mix level per topology). 0 throttled, max pkg temp 54 C, max loss 0.30 % (eMBB flow at 100 %),
+  achieved >= 99.8 % of target everywhere. No outlier candidates in E3. Charger reconnected 19:40 just before launch.
+- **Result:** dedicated - shared package power is -0.027 to +0.063 W at every mix level (rep spread ~0.05 W); none is
+  significant (Welch 95% CI includes 0 everywhere; smallest p = 0.06 at 100 %). Sharing gain (energy per 120 s window,
+  % of dedicated) = 0.2 % on average, range -0.4 to +0.6 % -> **no measurable sharing gain** below generator saturation.
+- Idle (10 min, 3 UEs attached): shared 2.75 / 2.71 W, dedicated 2.77 / 2.74 W -> two extra idle UPFs cost <= ~0.03 W,
+  not resolvable.
+- Same reading as E2: an extra go-upf + gtp5g UPF that carries little traffic costs almost nothing in package power;
+  with UPF cores only a few % busy, consolidation/isolation choice is energy-neutral on this testbed. A sharing gain
+  would only appear if UPF processing power were a large share of package power (higher rates / more UPF work), which
+  the UERANSIM generator (450 Mb/s with 3 flows) cannot reach.
+- analyze.py: E3 now adds diff_ded_minus_shared_W, diff_ci95_low/high, welch_p to e3_sharing.csv and an E3 line to the
+  auto notes block. Mix levels show the same flattening at 60-70 % (per-flow eMBB 189-221 Mb/s) as the E1/E2 generator dip.
+
 <!-- analyze:begin (auto-generated by greenp1.analyze; edits here are overwritten) -->
 ## Analysis notes (auto)
 
@@ -219,10 +325,13 @@
   - 20261129-060929_E1_gtp5g rep 1 load 90%: 11.105 W — unattended-upgrade (apt-daily-upgrade.service) installed packages during the measure windows
   - 20261129-060929_E1_gtp5g rep 1 load 100%: 11.999 W — unattended-upgrade (apt-daily-upgrade.service) installed packages during the measure windows
   - 20261129-060929_E1_gtp5g rep 3 load 30%: 7.547 W — snapd auto-refresh (Firefox snap downloaded, mounted and post-refresh hooks run) during the measure window
-- Outlier candidates (>5% from group median, NOT excluded; check journalctl): 0
+- Outlier candidates (>5% from group median, NOT excluded; check journalctl): 2
+  - 20261129-162554_E2_2upf rep 3 load 10%: 4.956 W (median 5.232 W)
+  - 20261129-180002_E2_1upf rep 2 load 30%: 6.545 W (median 6.901 W)
 - Throttled steps flagged: 0
 - Host idle (E0a): 2.52 W
 - Generator baseline (E0b) steps: 10
-- E2 not run yet (needs exactly two labels, e.g. 1upf and 2upf)
-- E3 not run yet (needs labels 'dedicated' and 'shared')
+- E2 break-even (2upf significantly cheaper than 1upf from this load up, Welch 95% CI): none
+- E2 loads where 2upf costs significantly MORE than 1upf: [100]; diff range -0.022 to +0.188 W
+- E3 sharing gain (dedicated - shared energy, % of dedicated): 0.2% (range -0.4 to 0.6%); mix levels with a significant difference (Welch 95% CI): none
 <!-- analyze:end -->

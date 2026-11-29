@@ -294,6 +294,8 @@ services:
     volumes:
       - ./config/gnbcfg.yaml:/ueransim/config/gnbcfg.yaml
       - ./config/uecfg.yaml:/ueransim/config/uecfg.yaml
+      - ./config/uecfg2.yaml:/ueransim/config/uecfg2.yaml   # Paper A E2 UE-B (SST2)
+      - ./config/uecfg3.yaml:/ueransim/config/uecfg3.yaml   # Paper A E3 UE-C (SST3)
     cap_add:
       - NET_ADMIN
     devices:

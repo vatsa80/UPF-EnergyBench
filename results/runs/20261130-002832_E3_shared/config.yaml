@@ -1,0 +1,46 @@
+experiment: E3            # E0a | E0b | E1 | E2 | E3
+label: shared
+mode: idle                # 5GC idle 10 min with all three slice UEs attached, no traffic -> load_pct 0
+# shared = TOPO=1upf (base compose): UPF1 (cpuset 2,3) serves all three slices.
+# Datapath: go-upf + gtp5g. Same three slice UEs and the same three flows in both topologies; only UPF sharing differs.
+# load_steps_pct = traffic-mix level (% of max_rate_mbps total), split per slice by 'share'. Same udp_len for all slices.
+
+rapl_domain: /sys/class/powercap/intel-rapl:0
+sample_hz: 1
+monitor_cores: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]  # UPF3 0-1, UPF1 2-3, UPF2 4-5 (dedicated only), generator 6-11
+throttle_temp_c: 95       # step flagged if package temp reaches this
+freq_floor_mhz: 0
+
+repetitions: 1
+warmup_s: 30
+measure_s: 120
+cooldown_s: 10
+idle_s: 600               # only for mode: idle
+
+max_rate_mbps: 450        # total over 3 flows; 3-flow check 2026-11-29: 500 -> eMBB flow 0.9-1.6% loss in BOTH topologies (generator), 450 -> 0.26-0.49%
+load_steps_pct: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+udp_len: 1372             # UE tun MTU 1400 - 28 (IP+UDP): no fragmentation
+generator_cores: "6-11"
+
+flows:                    # traffic mix: 'share' of the total rate per slice (eMBB 70 %, URLLC 20 %, mMTC 10 %)
+  - name: ueA_embb_sst1
+    container: p1-ueransim
+    bind_iface: uesimtun0 # UE-A imsi-...0076, SST1, 10.60.0.0/16 -> UPF1 in both topologies
+    server_ip: 10.100.210.200
+    server_port: 5201
+    server_container: p1-dn
+    share: 0.7
+  - name: ueB_urllc_sst2
+    container: p1-ueransim
+    bind_iface: uesimtun1 # UE-B imsi-...0001, SST2, 10.61.0.0/16 -> UPF1 (shared) / UPF2 (dedicated)
+    server_ip: 10.100.210.200
+    server_port: 5202
+    server_container: p1-dn
+    share: 0.2
+  - name: ueC_mmtc_sst3
+    container: p1-ueransim
+    bind_iface: uesimtun2 # UE-C imsi-...0351, SST3, 10.62.0.0/16 -> UPF1 (shared) / UPF3 (dedicated)
+    server_ip: 10.100.210.200
+    server_port: 5203
+    server_container: p1-dn
+    share: 0.1

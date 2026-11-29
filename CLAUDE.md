@@ -40,6 +40,8 @@ Lenovo IdeaPad Slim 3 15IRH10 (Intel), Ubuntu 26.04, kernel 7.0. Existing lab fo
 bash scripts/setup.sh            # once
 bash scripts/preflight.sh        # before every session
 bash scripts/dc.sh up -d         # testbed compose (project greenp1, containers p1-*); folder name breaks plain compose
+TOPO=2upf bash scripts/dc.sh up -d   # E2: adds 2nd UPF p1-upf2 (SST2 -> UPF2); UPF=eupf switches datapath
+TOPO=3upf bash scripts/dc.sh up -d   # E3 'dedicated': UPF per slice (p1-upf2 SST2, p1-upf3 SST3); base compose = 'shared'
 uv run python -m greenp1.sweep configs/e1_gtp5g.yaml
 uv run python -m greenp1.analyze  # builds tables + figures from all runs
 ```
