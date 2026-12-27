@@ -4,3 +4,6 @@ __pycache__/
 data/
 # TLS keys/certs: not versioned (copy from ~/free5gc-compose/cert)
 testbed/free5gc-compose/cert/
+# Manuscript drafts: not versioned
+paper/
+*.docx

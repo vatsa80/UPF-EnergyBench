@@ -1,4 +1,4 @@
-"""Fig. 1 — GREEN-UPF measurement framework (same visual style as the CAS paper figure).
+"""Fig. 1 — UPF-EnergyBench measurement framework (same visual style as the CAS paper figure).
 
 Usage:  uv run python scripts/make_fig1_framework.py
 Writes results/figures/fig1_framework.png (300 dpi) and fig1_framework.pdf (vector, for submission).
@@ -27,9 +27,9 @@ RED = "#a31515"
 PURPLE = "#5b4ea0"
 GREY = "#555555"
 
-fig, ax = plt.subplots(figsize=(11.6, 6.2))
+fig, ax = plt.subplots(figsize=(9.6, 4.75))
 ax.set_xlim(0, 14)
-ax.set_ylim(0.3, 7.4)
+ax.set_ylim(0.3, 6.85)
 ax.axis("off")
 
 
@@ -58,33 +58,32 @@ def red_label(x, y, t):
 
 
 # title
-ax.text(7, 7.1, "GREEN-UPF: Energy Measurement of the free5GC User Plane (single host)",
-        ha="center", va="center", fontsize=15.5, fontweight="bold")
+
 
 # --- regions ---------------------------------------------------------------
 ax.add_patch(Rectangle((2.7, 3.0), 5.0, 2.45, fill=False, ec=PURPLE, lw=1.8, ls=(0, (5, 3)), zorder=1))
-ax.text(2.82, 5.22, "user plane under test: one UPF datapath per run", ha="left", va="center",
+ax.text(2.82, 5.28, "user plane under test: one UPF datapath per run", ha="left", va="center",
         fontsize=10.5, style="italic", color="#333333")
 ax.add_patch(Rectangle((2.7, 0.75), 7.25, 1.75, fill=False, ec="#888888", lw=1.3, ls=(0, (1, 2)), zorder=1))
 ax.text(9.85, 0.55, "control plane and run scenarios (identical for both datapaths)", ha="right",
         va="center", fontsize=10.5, style="italic", color="#444444")
 
 # --- boxes -----------------------------------------------------------------
-ax.text(0.85, 5.0, "Simulated RAN", ha="center", fontsize=11.5, fontweight="bold", color=BLUE)
+ax.text(0.15, 5.0, "Simulated RAN", ha="left", fontsize=11, fontweight="bold", color=BLUE)
 box(0.2, 3.65, 1.85, 1.05, BLUE, BLUE_EDGE, ["UERANSIM", "gNB + UEs", "iperf3 client"], txt="white")
 
 box(3.0, 3.45, 1.95, 1.3, GREEN, GREEN_EDGE, ["UPF-A", "go-upf + gtp5g", "(kernel module)"], txt="white")
 box(5.45, 3.45, 1.95, 1.3, LBLUE, LBLUE_EDGE, ["UPF-B", "eUPF", "(eBPF/XDP)"])
 red_label(5.2, 4.98, "RQ1: J/Mbit, A vs B")
 
-box(8.3, 3.65, 1.65, 1.05, LAV, LAV_EDGE, ["Data network", "iperf3 server"])
+box(8.3, 3.65, 1.65, 1.05, LAV, LAV_EDGE, ["Data network", "iperf3 server"], sizes=(11.5, 10.5))
 
 box(10.65, 3.55, 2.3, 1.25, ORANGE, ORANGE_EDGE, ["Measurement", "RAPL energy, 1 Hz", "throughput, loss, temp"])
-box(10.65, 1.15, 2.3, 1.25, GREEN, GREEN_EDGE, ["GREEN-UPF", "controller + analysis", "(E0–E3, T1/T2/T4)"],
-    txt="white")
+box(10.65, 1.15, 2.3, 1.25, GREEN, GREEN_EDGE, ["UPF-EnergyBench", "controller + analysis", "(E0–E3, T1/T2/T4)"],
+    txt="white", sizes=(12, 10.5))
 
-box(2.95, 1.05, 3.25, 1.05, "white", GREY, ["free5GC control plane", "AMF · SMF · NRF · AUSF · UDM · PCF"],
-    sizes=(12, 10))
+box(2.95, 0.92, 3.25, 1.3, "white", GREY, ["free5GC control plane", "AMF · SMF · NRF", "AUSF · UDM · PCF"],
+    sizes=(12, 10.5))
 box(6.55, 1.05, 3.15, 1.05, "white", GREY, ["Run scenarios", "E2: 1 vs 2 UPFs   E3: 3 slices"],
     ls=(0, (4, 2)), sizes=(12, 10))
 red_label(7.4, 2.32, "RQ2")
@@ -111,10 +110,10 @@ arrow(11.8, 3.55, 11.8, 2.4, color=ORANGE_EDGE, lw=2.0)
 ax.text(11.9, 2.98, "per-step\nenergy", ha="left", va="center", fontsize=10)
 
 # load-sweep loop (controller -> RAN), like the CAS scaling-decision path
-line([12.95, 13.45, 13.45, 1.75, 1.75], [1.75, 1.75, 6.35, 6.35, 5.0], ls=(0, (5, 3)), lw=2.0)
-arrow(1.75, 5.05, 1.75, 4.72, lw=2.0)
-ax.text(7.3, 6.58, "load sweep: 0–100% of max rate, 3–5 repetitions per step",
-        ha="center", fontsize=12.5, fontweight="bold", style="italic")
+line([12.95, 13.45, 13.45, 1.85, 1.85], [1.75, 1.75, 6.35, 6.35, 5.0], ls=(0, (5, 3)), lw=2.0)
+arrow(1.85, 5.05, 1.85, 4.72, lw=2.0)
+ax.text(7.3, 6.58, "load sweep: 10–100% of max rate, 6 repetitions per step",
+        ha="center", fontsize=12, fontweight="bold", style="italic")
 
 fig.tight_layout()
 fig.savefig(OUT / "fig1_framework.png", dpi=300, bbox_inches="tight")
